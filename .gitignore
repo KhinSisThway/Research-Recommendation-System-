@@ -6,3 +6,20 @@
 # Environment files
 *.env
 *.env.*
+
+
+
+
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+venv/
+.venv/
+
+# Node.js
+node_modules/
+
+# Generated database files
+neo4j_data/

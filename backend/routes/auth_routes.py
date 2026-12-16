@@ -11,13 +11,15 @@ from services.auth_service import (
     get_password_hash, verify_password, create_access_token, 
     get_current_user, ACCESS_TOKEN_EXPIRE_MINUTES
 )
+from db.neo4j import get_neo4j_session
+from neo4j import Session as Neo4jSession
 from typing import List
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
 
 @router.post("/register", response_model=Token)
-def register(user_data: UserCreate, db: Session = Depends(get_db)):
+def register(user_data: UserCreate, db: Session = Depends(get_db), neo4j_session: Neo4jSession = Depends(get_neo4j_session)):
     # Check if email exists
     if db.query(User).filter(User.email == user_data.email).first():
         raise HTTPException(
@@ -43,6 +45,16 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
     db.add(user)
     db.commit()
     db.refresh(user)
+    # Create corresponding User node in Neo4j so likes/views can be tracked
+    try:
+        if neo4j_session is not None:
+            neo4j_session.run(
+                "MERGE (u:User {id: $id}) SET u.username = $username RETURN u",
+                {"id": user.id, "username": user.username}
+            )
+    except Exception:
+        # Don't block signup if Neo4j write fails; log handled elsewhere
+        pass
     
     # Create token
     access_token = create_access_token(

@@ -92,8 +92,8 @@ def get_paper_by_id(session: Neo4jSession, paper_id: str) -> Optional[Dict[str, 
          collect(DISTINCT auth.name) as authors, 
          v.name as venue, 
          count(DISTINCT cited) as citationCount,
-         collect(DISTINCT ref.id) as references,
-         collect(DISTINCT cited.id) as citedBy
+         collect(DISTINCT {id: ref.id, title: ref.title}) as references,
+         collect(DISTINCT {id: cited.id, title: cited.title}) as citedBy
     RETURN p.id as paper_id, 
            p.title as title, 
            p.abstract as abstract,
@@ -175,7 +175,7 @@ def track_paper_view(session: Neo4jSession, user_id: int, paper_id: str) -> bool
     """Track paper view in Neo4j (create User-VIEWED-Paper relationship)"""
     if session is None:
         return False
-    
+    # Ensure a User node exists (create if missing), then match Paper and create relationship
     query = """
     MERGE (u:User {id: $user_id})
     WITH u
@@ -199,6 +199,7 @@ def track_paper_like(session: Neo4jSession, user_id: int, paper_id: str, liked: 
         return False
     
     if liked:
+        # Ensure a User node exists (create if missing), then match Paper and create relationship
         query = """
         MERGE (u:User {id: $user_id})
         WITH u

@@ -20,11 +20,14 @@ class PaperResponse(PaperBase):
     class Config:
         from_attributes = True
 
+class PaperMini(BaseModel):
+    id: str
+    title: str
 
 class PaperDetailResponse(PaperBase):
     is_liked: bool = False
-    references: List[str] = []
-    cited_by: List[str] = []
+    references: List[PaperMini] = []
+    cited_by: List[PaperMini] = []
     
     class Config:
         from_attributes = True

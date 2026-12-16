@@ -1,3 +1,22 @@
+from dotenv import load_dotenv
+import os
+from pathlib import Path
+
+# Load .env from the same folder as server.py
+env_path = Path(__file__).parent / ".env"
+load_dotenv(dotenv_path=env_path)
+
+# Now access Neo4j config
+NEO4J_URI = os.getenv("NEO4J_URI")
+NEO4J_USERNAME = os.getenv("NEO4J_USERNAME")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
+NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")
+
+print("NEO4J_URI:", NEO4J_URI)
+print("NEO4J_USERNAME:", NEO4J_USERNAME)
+print("NEO4J_PASSWORD:", NEO4J_PASSWORD)
+print("NEO4J_DATABASE:", NEO4J_DATABASE)
+
 import sys
 import os
 
@@ -8,9 +27,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 import logging
-from dotenv import load_dotenv
+#from dotenv import load_dotenv
 
-load_dotenv()
+#load_dotenv()
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)

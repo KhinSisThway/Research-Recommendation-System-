@@ -290,18 +290,18 @@ const PaperDetailPage = () => {
                   References ({paper.references.length})
                 </h3>
                 <div className="space-y-2 max-h-60 overflow-y-auto">
-                  {paper.references.slice(0, 10).map((refId, index) => (
-                    <div
-                      key={refId}
-                      className="text-sm text-muted-foreground hover:text-foreground cursor-pointer truncate"
-                      onClick={() => navigate(`/paper/${encodeURIComponent(refId)}`)}
-                    >
-                      {index + 1}. {refId}
-                    </div>
-                  ))}
+                  {paper.references.slice(0, 10).map((ref, index) => (
+                  <div
+                  key={ref.id}
+                  className="text-sm text-muted-foreground hover:text-foreground cursor-pointer truncate"
+                  onClick={() => navigate(`/paper/${encodeURIComponent(ref.id)}`)}
+                >
+                  {index + 1}. {ref.title}
                 </div>
-              </Card>
-            )}
+              ))}
+              </div>
+            </Card>
+          )}
 
             {/* Cited By */}
             {paper.cited_by && paper.cited_by.length > 0 && (
@@ -310,13 +310,13 @@ const PaperDetailPage = () => {
                   Cited By ({paper.cited_by.length})
                 </h3>
                 <div className="space-y-2 max-h-60 overflow-y-auto">
-                  {paper.cited_by.slice(0, 10).map((citedId, index) => (
+                  {paper.cited_by.slice(0, 10).map((cited, index) => (
                     <div
-                      key={citedId}
+                      key={cited.id}
                       className="text-sm text-muted-foreground hover:text-foreground cursor-pointer truncate"
-                      onClick={() => navigate(`/paper/${encodeURIComponent(citedId)}`)}
+                      onClick={() => navigate(`/paper/${encodeURIComponent(cited.id)}`)}
                     >
-                      {index + 1}. {citedId}
+                      {index + 1}. {cited.title}
                     </div>
                   ))}
                 </div>

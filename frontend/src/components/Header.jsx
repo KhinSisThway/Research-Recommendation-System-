@@ -41,7 +41,7 @@ const Header = () => {
           data-testid="logo-link"
         >
           <BookOpen className="h-6 w-6" strokeWidth={1.5} />
-          <span>Re-Search</span>
+          <span>NeoPaperRec</span>
         </Link>
 
         {/* Desktop Navigation */}
